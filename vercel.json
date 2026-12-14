@@ -11,6 +11,10 @@
       "destination": "/AI_backend/theme.css"
     },
     {
+      "source": "/assets/:path*",
+      "destination": "/AI_backend/assets/:path*"
+    },
+    {
       "source": "/sanjaya_logo.jpg",
       "destination": "/AI_backend/sanjaya_logo.jpg"
     },
