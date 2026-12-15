@@ -10,10 +10,10 @@
     <link rel="shortcut icon" type="image/png" href="./assets/sanjaya-avatar.png">
     <link rel="apple-touch-icon" href="./assets/sanjaya-avatar.png">
 
-    <!-- Fonts: Glass Antiqua (Figma Design) + Sora (Readable Body Fallback) -->
+    <!-- Fonts: Glass Antiqua + Epunda Sans (Figma Design) + Sora (Readable Body Fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Epunda+Sans:wght@400;500;600&family=Glass+Antiqua&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -23,14 +23,11 @@
 </head>
 <body>
     <div id="main-interface">
-        <!-- Top Floating Pills -->
+        <!-- Top Header -->
         <header class="app-header">
-            <div class="brand-pill glass-pill">
-                <img src="./assets/sanjaya-avatar.png" alt="Sanjaya" class="brand-avatar">
-                <span class="brand-name">Sanjaya</span>
-            </div>
+            <span class="brand-name">Sanjaya</span>
 
-            <button onclick="clearChat()" class="new-chat-pill glass-pill" title="Start New Conversation" aria-label="New Chat">
+            <button onclick="clearChat()" class="new-chat-btn" title="Start New Conversation" aria-label="New Chat">
                 New Chat
             </button>
         </header>
@@ -193,9 +190,6 @@
                 // 3. AI Message
                 chat.innerHTML += `
                     <div class="ai-msg-container">
-                        <div class="ai-avatar-box">
-                            <img src="./assets/sanjaya-avatar.png" alt="Sanjaya">
-                        </div>
                         <div class="ai-card-body glass-pill">
                             <div class="ai-meta-bar">
                                 <span class="ai-meta-title">Sanjaya</span>
