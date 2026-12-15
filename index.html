@@ -24,7 +24,7 @@
 <body>
     <!-- Startup Splash Screen -->
     <div id="startup-splash" aria-hidden="true">
-        <span class="splash-wordmark">Sanjaya</span>
+        <span class="splash-wordmark">San<span class="splash-j">j<span class="splash-dot-origin" aria-hidden="true"></span></span>aya</span>
     </div>
 
     <div id="main-interface">
@@ -78,6 +78,8 @@
         (function () {
             const splash = document.getElementById('startup-splash');
             const main = document.getElementById('main-interface');
+            const wordmark = splash ? splash.querySelector('.splash-wordmark') : null;
+            const dotOrigin = splash ? splash.querySelector('.splash-dot-origin') : null;
             if (!splash || !main) return;
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,14 +89,28 @@
                 return;
             }
 
+            function setRevealOrigin() {
+                if (!dotOrigin || !wordmark) return;
+                const dotRect = dotOrigin.getBoundingClientRect();
+                const wordRect = wordmark.getBoundingClientRect();
+                const cx = dotRect.left + dotRect.width / 2;
+                const cy = dotRect.top + dotRect.height / 2;
+
+                document.documentElement.style.setProperty('--reveal-x', `${cx}px`);
+                document.documentElement.style.setProperty('--reveal-y', `${cy}px`);
+                wordmark.style.transformOrigin = `${cx - wordRect.left}px ${cy - wordRect.top}px`;
+            }
+
             setTimeout(() => {
+                setRevealOrigin();
                 splash.classList.add('is-revealing');
                 main.classList.add('is-revealed');
             }, 1350);
 
             setTimeout(() => {
                 splash.remove();
-            }, 2350);
+                main.classList.add('is-settled');
+            }, 2400);
         })();
     </script>
 
