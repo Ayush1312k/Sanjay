@@ -22,6 +22,11 @@
     <link rel="stylesheet" href="./theme.css">
 </head>
 <body>
+    <!-- Startup Splash Screen -->
+    <div id="startup-splash" aria-hidden="true">
+        <span class="splash-wordmark">Sanjaya</span>
+    </div>
+
     <div id="main-interface">
         <!-- Top Header -->
         <header class="app-header">
@@ -66,6 +71,31 @@
     <!-- App Configuration -->
     <script>
         window.SANJAYA_CONFIG = { API_URL: "https://sanjay-d7dl.onrender.com/api/query" };
+    </script>
+
+    <!-- Startup Splash Sequence -->
+    <script>
+        (function () {
+            const splash = document.getElementById('startup-splash');
+            const main = document.getElementById('main-interface');
+            if (!splash || !main) return;
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) {
+                splash.remove();
+                main.classList.add('is-revealed');
+                return;
+            }
+
+            setTimeout(() => {
+                splash.classList.add('is-revealing');
+                main.classList.add('is-revealed');
+            }, 1350);
+
+            setTimeout(() => {
+                splash.remove();
+            }, 2200);
+        })();
     </script>
 
     <!-- Core App Logic -->
